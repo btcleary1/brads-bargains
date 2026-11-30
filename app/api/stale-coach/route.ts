@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session';
 import { searchDeals } from '@/lib/ebay';
 import { checkRequestLimit } from '@/lib/rate-limit';
+import { screen } from '@/lib/guardrails';
 
 export const runtime = 'nodejs';
 export const maxDuration = 90;
@@ -45,6 +46,10 @@ export async function POST(req: NextRequest) {
   const { title, ebayPrice, listedDaysAgo, condition, category } = await req.json();
   if (!title || typeof ebayPrice !== 'number') {
     return NextResponse.json({ error: 'title and ebayPrice required' }, { status: 400 });
+  }
+  // Guardrails (suite baseline): what the person typed is screened before it reaches the AI.
+  if ([title, condition, category].some((t) => typeof t === 'string' && screen(t))) {
+    return NextResponse.json({ error: "I can't discuss this topic." }, { status: 400 });
   }
 
   const daysStale = listedDaysAgo ?? 14;
