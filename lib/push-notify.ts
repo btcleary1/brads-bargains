@@ -18,7 +18,7 @@ export async function sendPushToSubscriptions(
   initVapid();
   const payload = JSON.stringify({ title, body, url });
   const results = await Promise.allSettled(
-    subscriptions.map(sub => webpush.sendNotification(sub as webpush.PushSubscription, payload))
+    subscriptions.map(sub => webpush.sendNotification(sub as webpush.PushSubscription, payload, { timeout: 10_000 }))
   );
   return {
     sent: results.filter(r => r.status === 'fulfilled').length,

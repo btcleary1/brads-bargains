@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       await Promise.allSettled(users.map(async u => {
         const prefs = await getUserPrefs(u.userId);
         const subs: any[] = (prefs.pushSubscriptions as any[] | undefined) ?? [];
-        const results = await Promise.allSettled(subs.map(sub => webpush.sendNotification(sub, payload)));
+        const results = await Promise.allSettled(subs.map(sub => webpush.sendNotification(sub, payload, { timeout: 10_000 })));
         sent += results.filter(r => r.status === 'fulfilled').length;
       }));
       return NextResponse.json({ sent });
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     if (subscriptions.length === 0) return NextResponse.json({ error: 'No push subscriptions found.' }, { status: 400 });
 
     const payload = JSON.stringify({ title: title || "Cleary eTrading", body: msgBody, url: url || '/deals' });
-    const results = await Promise.allSettled(subscriptions.map(sub => webpush.sendNotification(sub, payload)));
+    const results = await Promise.allSettled(subscriptions.map(sub => webpush.sendNotification(sub, payload, { timeout: 10_000 })));
     const sent = results.filter(r => r.status === 'fulfilled').length;
 
     return NextResponse.json({ sent, total: subscriptions.length });
