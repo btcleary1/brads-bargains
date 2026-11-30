@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "check:sourcing": "tsx scripts/check-sourcing.ts",
-    "test:guardrails": "npx tsx scripts/test-guardrails.mts"
+    "test:guardrails": "npx tsx scripts/test-guardrails.mts",
+    "test": "npm run test:guardrails && npm run test:unit",
+    "test:unit": "tsx --test tests/*.test.mts",
+    "test:smoke": "node tests/smoke.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",
