@@ -1,0 +1,44 @@
+# Regression tests: run on every pull request and every push to main.
+# A pull request should not be merged (by Brad or any agent) unless this passes.
+#  1. Type check and build
+#  2. Guardrail tests (deal chat and saved-text screening)
+#  3. Deal rules (profit after fees, price/shipping/seller filters, junk titles)
+#  4. Smoke test on a local copy: public pages and legal footer, login wall on every private page and API route,
+#     security headers. Uses a throwaway session secret; no real data, brokers or secrets.
+name: Regression tests
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit -p .
+      - name: Guardrail tests
+        run: npm run test:guardrails
+      - name: Deal rules
+        run: npm run test:unit
+      - name: Build
+        run: npm run build
+      - name: Smoke test
+        env:
+          SESSION_SECRET: ci-only-throwaway-secret-not-used-anywhere
+        run: |
+          npx next start -p 3123 > /tmp/app.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3123/login && break; sleep 1; done
+          BASE_URL=http://localhost:3123 npm run test:smoke || { tail -50 /tmp/app.log; exit 1; }
