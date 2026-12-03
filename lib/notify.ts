@@ -306,8 +306,8 @@ export async function sendDailyDigest(deals: EbayItem[], toEmail: string, aiPick
   <!-- Header -->
   <tr><td style="padding-bottom:22px;text-align:center;">
     <a href="${APP_URL}/deals?view=digest" style="display:inline-block;background:#0D1B2A;border-radius:12px;padding:10px 22px;margin-bottom:14px;text-decoration:none;">
-      <span style="font-family:'Courier New',Courier,monospace;font-size:9px;letter-spacing:0.28em;color:rgba(255,255,255,0.42);text-transform:uppercase;display:block;line-height:1;margin-bottom:3px;">AI</span>
-      <span style="font-family:Impact,'Arial Narrow',Haettenschweiler,sans-serif;font-size:22px;color:#FFFFFF;letter-spacing:-0.01em;line-height:0.9;display:block;">FLIP</span>
+      <span style="font-family:'Courier New',Courier,monospace;font-size:9px;letter-spacing:0.28em;color:rgba(255,255,255,0.42);text-transform:uppercase;display:block;line-height:1;margin-bottom:3px;">CLEARY</span>
+      <span style="font-family:Impact,'Arial Narrow',Haettenschweiler,sans-serif;font-size:22px;color:#FFFFFF;letter-spacing:-0.01em;line-height:0.9;display:block;">eTrading</span>
     </a>
     <h1 style="margin:0 0 5px;font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-0.5px;">${headline}</h1>
     <p style="margin:0;font-size:13px;color:#64748B;">${today}${categoryLine ? ` &middot; ${categoryLine}` : ''}</p>
