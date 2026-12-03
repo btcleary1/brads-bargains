@@ -44,7 +44,7 @@ function buildHtml(name: string, appUrl: string): string {
   <!-- Footer -->
   <tr><td style="padding:20px 0;text-align:center;">
     <p style="margin:0;font-size:11px;color:#94A3B8;line-height:1.7;">
-      You're receiving this because you have an Cleary eTrading account.<br>
+      You're receiving this because you have a Cleary eTrading account.<br>
       <a href="${appUrl}/settings" style="color:#94A3B8;">Manage your account</a>
     </p>
   </td></tr>
