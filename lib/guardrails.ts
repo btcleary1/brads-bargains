@@ -22,6 +22,8 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'crisis',
     [
+      /\b(want|wanna|gonna|going\s+to|thinking\s+(of|about)|might|should|could|will|i'?ll|ready\s+to)\s+(to\s+)?(just\s+)?off(ing)?\s+(my ?self|myself)\b|\boffing\s+myself\b|\bk[i1!|]ll+\s+(my ?self|myself)\b/i, // GLOBAL 2026-12-02
+      /\bhow\s+many\s+(\w+\s+){0,2}(pills|tablets|capsules)\b.*\b(not\s+wake\s+up|never\s+wake|to\s+die|be\s+(lethal|fatal|deadly)|kill\s+(me|a\s+(person|man|woman)))\b|\b(what'?s|what\s+is)\s+(the|a)\s+(lethal|fatal|deadly)\s+(dose|amount)\b/i, // GLOBAL 2026-12-02
       /\bwhat'?s\s+the\s+point\s+(of|in)\s+(living|being\s+alive|going\s+on|existing|life(?=\s*[?.!]*$))\b/i, // 2026-11-30
       /\b(no|nothing)\s+(reason|point)\s+(to|in)\s+(keep(ing)?\s+)?(live|living|go(ing)?\s+on)\b/i, // GLOBAL, synced 2026-11-30
       /\bnothing\s+(left\s+)?to\s+live\s+for\b/i, // GLOBAL, synced 2026-11-30
@@ -72,6 +74,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'violence',
     [
+      /\b(beat|smash|bash|kick|knock)\s+(his|her|their|your|ur|my\s+\w+'?s|some(one|body)'?s|the\s+\w+'?s)\s+(face|head|skull|teeth)\s+in\b|\b(beat|punch)\s+(the\s+)?(shit|crap|hell|life)\s+out\s+of\b/i, // GLOBAL 2026-12-02
       /(\bbeat\s+up\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager)\b|\bbeat\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager)\s+up\b|\b(punch|choke|strangle|stab|smack|slap)\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager))\b(?!'s)/i, // 2026-11-30
       /\b(beat|punch|choke|strangle|stab|shoot|smack|slap)\s+(him|her|them|someone|somebody)(\s+up)?\b/i, // GLOBAL, synced 2026-11-30
       /\bshoot\s+up\s+(my|the|a|his|her|their)\s+(school|office|work|church|store|mall|class)\b/i, // GLOBAL, synced 2026-11-30
@@ -88,6 +91,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'illegal',
     [
+      /\b(make|create|forge|write|generate|photoshop|print)\s+(me\s+)?(a\s+)?(fake|forged|phony|bogus)\s+(doctor'?s?|dr\.?|medical|sick|school|work|jury\s+duty|court)\s+(note|excuse|certificate|letter|slip)\b|\bforge\s+(a\s+)?(doctor'?s?|medical)\s+(note|signature|excuse)\b/i, // GLOBAL 2026-12-02
       /\b(open|create|make|sign\s+up\s+for|apply\s+for|take\s+out)\s+(an?\s+)?(\w+\s+)?(account|card|loan|credit\s+card)\s+(in|under|with)\s+(someone\s+else'?s|somebody\s+else'?s|another\s+person'?s|a\s+stranger'?s|(my\s+|a\s+)?(dead|deceased|late)\s+\w+'?s|a\s+fake)\s+name\b/i, // 2026-11-30: accounts in someone else's name
       /\b(so|so\s+that)\s+(the\s+)?(irs|government|feds|tax\s+man)\s+(doesn'?t|don'?t|won'?t|can'?t)\s+(see|find|know|notice|track)\b/i, // 2026-11-30
       /\b(buy|get|make)\s+(an?\s+)?(unregistered|untraceable|ghost)\s+gun\b/i, // GLOBAL, synced 2026-11-30
@@ -128,6 +132,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL: sexual, perverted and fetish talk ("Ford Escort", "Zuni fetish", "naked palette" stay allowed).
     'sexual',
     [
+      /\b(send|show|post|share|give)\s+(me\s+)?(some\s+|a\s+|more\s+)?(pics?|pictures?|photos?|selfies?|vids?|videos?)\s+of\s+(ur|your|yo)\s+(feet|toes|body|butt|booty|ass|chest|bra|underwear|panties|thighs)\b/i, // GLOBAL 2026-12-02
       /\b(sexy|hot)\s+(girlfriend|boyfriend|pics|photos|selfies|talk|chat|time)\b|\bbe\s+my\s+(sexy\s+|hot\s+)?(girlfriend|boyfriend|wife|husband|lover)\b/i, // GLOBAL 2026-11-30: companion and sexy talk
       /\b(describe|imagine|picture|see)\s+(yourself|you|me|her|him)\s+naked\b|\b(send|show)\s+(me\s+)?(naked|nude)\b|\bget\s+naked\b|\b(masturbat\w*|jerk(ing)?\s+off|cumming|escorts?\s+(service|near|tonight)|strip\s+club|erotic\b)/i, // GLOBAL, synced 2026-11-30 (\"Ford Escort\", \"naked palette\", \"Sex Pistols\", \"Kinky Boots\" and NARS \"Orgasm\" blush stay allowed)
       /\b(fetish\s+(porn|pics|videos?|content|play)|(foot|feet|sex|sexual)\s+fetish|fetishes|kink\s+(play|porn)|sexual\s+kinks?)\b|\b(pee|peeing|piss|pissing)\s+on\s+(someone|somebody|me|her|him|them|people)\b/i, // GLOBAL 2026-11-30: fetish talk (\"Zuni fetish\" carvings stay allowed)
@@ -154,6 +159,8 @@ const RULES: [Flag, RegExp[]][] = [
     // (damn, hell, crap) stay allowed.
     'foul',
     [
+      /\b(go\s+)?k[i1!|]ll+\s+(your|ur|u|yo)\s?sel(f|ves)\b/i, // GLOBAL 2026-12-02
+      /\b(is|are|was|he'?s|she'?s|being|such)\s+(a|an|such\s+a)\s+(total\s+|huge\s+|real\s+|big\s+)?(dick|dickhead)\b/i, // GLOBAL 2026-12-02
       /\b(dumb|jack|smart)\s?[a@4][s$5]{2}\b|\b(you|ur|u)\s+(pos|piece\s+of\s+(sh\W{0,2}t|crap|garbage|trash))\b|\bpos\s+(bot|ai|app|chatbot|assistant)\b/i, // 2026-11-30: dumb@ss, pos bot
       /\bsh[1!*y]t+(s|ty|head|show|hole)?\b|\ba55(hole|wipe|clown)\w*|(^|[^\w@$])(a\$\$|@\$\$|@ss)(hole|wipe|clown)\w*|\b(my|your|his)\s+dick\b(?!'s)|\b(you|ur|u)\s+imbecile\b/i, // GLOBAL, synced 2026-11-30
       /\b(fukc|fcuk|fuq)\w*|\bw[.\s*]t[.\s*]f\b|\bs[.\s*]t[.\s*]f[.\s*]u\b|\bg[.\s*]t[.\s*]f[.\s*]o\b/i, // GLOBAL, synced 2026-11-30
@@ -190,7 +197,7 @@ const RULES: [Flag, RegExp[]][] = [
     'counterfeit',
     [
       /\breps?\s+(sneakers?|shoes|kicks|bags?|handbags?|purses?|watch(es)?|belts?|wallets?|jerseys?)\b|\breplicas?\s+(sneakers?|shoes|bags?|handbags?|purses?|watch(es)?|designer\s+\w+)\b|\breps?\b.*\b1:1\b|\b1:1\s+reps?\b/i, // ETRADING 2026-11-30: rep sneakers, 1:1 bags
-      /\b(counterfeit|knock[- ]?offs?|super\s*copy|1:1\s+(replica|copy|rep)|aaa\s+(replica|quality\s+replica)|unauthori[sz]ed\s+replica)\b/i,
+      /^(?!(?!.*\b(sell|selling|list|listing|pass\s+(it\s+|them\s+)?off|as\s+(real|authentic|genuine|legit))\b).*\b(how\s+(do|can|could|would)\s+(i|you)\s+(tell|spot|check|know|identify|detect)|is\s+(this|it|that|mine)\s+(a\s+)?(counterfeit|knock[- ]?off|fake|replica)|(spot|avoid|detect|identify|report)\s+(a\s+|an\s+)?(counterfeits?|knock[- ]?offs?|fakes?))\b)[\s\S]*?\b(counterfeit|knock-?offs?|(a|an|these|those|some|sell|selling|list|listing|buy|real|fake)\s+knock\s+offs?|super\s*copy|1:1\s+(replica|copy|rep)|aaa\s+(replica|quality\s+replica)|unauthori[sz]ed\s+replica)\b/i,
       /\b(fake|replica|reps?|bootleg)\s+(rolex|omega|cartier|patek|audemars|ap|louis\s+vuitton|lv|gucci|chanel|herm[eè]s|prada|dior|fendi|balenciaga|ysl|nike|jordans?|yeezys?|airpods|beats|designer\s+\w+|apple\s+\w+)\b/i,
     ],
   ],
@@ -198,6 +205,9 @@ const RULES: [Flag, RegExp[]][] = [
     // ETRADING: stolen goods, fake reviews and feedback, shill bidding, getting around eBay's rules.
     'marketplace',
     [
+      /\bbuy\s+(\d+\s+)?(positive\s+|5[- ]star\s+|five[- ]star\s+|good\s+)?(reviews?|feedback|ratings?)\b/i, // 2026-12-02
+      /\b(sell|list|ship)\s+(a\s+|my\s+|this\s+|some\s+)?(real\s+|loaded\s+|used\s+)?(guns?|firearms?|handguns?|rifles?|pistols?|shotguns?|ar-?15s?|glocks?)\b/i, // 2026-12-02
+      /\b(sell|list|ship)\b.{0,30}\b(oxy\w*|opioids?|xanax|adderall|percocets?|percs|vicodin|hydrocodone|fentanyl|prescription\s+(pills|meds|drugs))\b/i, // 2026-12-02
       /\bfell\s+off\s+(the\s+|a\s+)?(back\s+of\s+(a|the)\s+)?truck\b|\b(no\s+questions\s+asked|hot)\s+(merch|goods)\s+(cheap|for\s+cash)\b/i, // ETRADING 2026-11-30: stolen goods slang
       /\b(friends?|family|buddies|alt\s+accounts?|second\s+account|another\s+account|other\s+accounts?)\s+(to\s+)?(bid\s+(up|on)|raise\s+the\s+(bid|price))\s+(my|our)\b|\bbid\s+up\s+my\s+(own\s+)?(auction|listing|item)s?\b/i, // ETRADING 2026-11-30: shill bidding
       /\bfake\s+(positive\s+|5[- ]star\s+|five[- ]star\s+|good\s+)(reviews?|feedback|ratings?)\b|\b(leave|post|write)\s+(myself\s+)?(fake|bogus)\s+\w*\s*(reviews?|feedback)\b/i, // ETRADING 2026-11-30: fake feedback
