@@ -18,8 +18,8 @@ function buildHtml(name: string, appUrl: string): string {
   <!-- Header -->
   <tr><td style="padding-bottom:24px;text-align:center;">
     <a href="${appUrl}/deals" style="display:inline-block;background:#0D1B2A;border-radius:12px;padding:10px 22px;margin-bottom:16px;text-decoration:none;">
-      <span style="font-family:'Courier New',Courier,monospace;font-size:9px;letter-spacing:0.28em;color:rgba(255,255,255,0.42);text-transform:uppercase;display:block;line-height:1;margin-bottom:3px;">AI</span>
-      <span style="font-family:Impact,'Arial Narrow',Haettenschweiler,sans-serif;font-size:22px;color:#FFFFFF;letter-spacing:-0.01em;line-height:0.9;display:block;">FLIP</span>
+      <span style="font-family:'Courier New',Courier,monospace;font-size:9px;letter-spacing:0.28em;color:rgba(255,255,255,0.42);text-transform:uppercase;display:block;line-height:1;margin-bottom:3px;">CLEARY</span>
+      <span style="font-family:Impact,'Arial Narrow',Haettenschweiler,sans-serif;font-size:22px;color:#FFFFFF;letter-spacing:-0.01em;line-height:0.9;display:block;">eTrading</span>
     </a>
   </td></tr>
 
@@ -30,21 +30,21 @@ function buildHtml(name: string, appUrl: string): string {
       Hi ${firstName},
     </p>
     <p style="margin:0 0 20px;font-size:15px;color:#475569;line-height:1.65;">
-      Brad's Bargains has a new name — <strong style="color:#0F172A;">AI FLIP</strong>. Everything you know is exactly the same: your daily deal digest, flip tracker, watchlist alerts, and all your saved data.
+      Brad's Bargains has a new name — <strong style="color:#0F172A;">Cleary eTrading</strong>. Everything you know is exactly the same: your daily deal digest, flip tracker, watchlist alerts, and all your saved data.
     </p>
     <p style="margin:0 0 28px;font-size:15px;color:#475569;line-height:1.65;">
       Nothing changes on your end. No new sign-in, no settings to update.
     </p>
     <a href="${appUrl}/deals"
       style="display:inline-block;background:#1D4ED8;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;padding:13px 32px;border-radius:10px;">
-      Go to AI FLIP →
+      Go to Cleary eTrading →
     </a>
   </td></tr>
 
   <!-- Footer -->
   <tr><td style="padding:20px 0;text-align:center;">
     <p style="margin:0;font-size:11px;color:#94A3B8;line-height:1.7;">
-      You're receiving this because you have an AI FLIP account.<br>
+      You're receiving this because you have an Cleary eTrading account.<br>
       <a href="${appUrl}/settings" style="color:#94A3B8;">Manage your account</a>
     </p>
   </td></tr>
@@ -85,9 +85,9 @@ export async function POST(req: NextRequest) {
         method: 'POST',
         headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: `AI FLIP <${fromEmail}>`,
+          from: `Cleary eTrading <${fromEmail}>`,
           to: user.email,
-          subject: "Brad's Bargains is now AI FLIP",
+          subject: "Brad's Bargains is now Cleary eTrading",
           html: buildHtml(user.name, appUrl),
         }),
       });
