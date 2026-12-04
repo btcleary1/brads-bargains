@@ -352,6 +352,7 @@ export async function sendDailyDigest(deals: EbayItem[], toEmail: string, aiPick
   if (!resendKey) throw new Error('No email provider configured — set RESEND_API_KEY');
 
   const emailRes: Response = await fetch('https://api.resend.com/emails', {
+    signal: AbortSignal.timeout(10_000),
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + resendKey, 'Content-Type': 'application/json' },
     body: JSON.stringify({

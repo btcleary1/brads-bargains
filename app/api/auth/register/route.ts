@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
       const firstName = rawFirst.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://brads-bargains.vercel.app';
       await fetch('https://api.resend.com/emails', {
+        signal: AbortSignal.timeout(10_000),
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({

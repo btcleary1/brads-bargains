@@ -18,6 +18,7 @@ class GoogleTokenError extends Error {
 
 async function exchangeCodeForTokens(code: string): Promise<{ access_token: string; id_token: string }> {
   const res = await fetch('https://oauth2.googleapis.com/token', {
+    signal: AbortSignal.timeout(10_000),
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
@@ -37,6 +38,7 @@ async function exchangeCodeForTokens(code: string): Promise<{ access_token: stri
 
 async function getGoogleUserInfo(accessToken: string): Promise<{ email: string; name: string; sub: string }> {
   const res = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+    signal: AbortSignal.timeout(10_000),
     headers: { Authorization: `Bearer ${accessToken}` },
   });
   if (!res.ok) throw new Error('Failed to fetch Google user info');
