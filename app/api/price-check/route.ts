@@ -45,7 +45,7 @@ async function sendPriceDropEmail(toEmail: string, drops: { title: string; oldPr
 <tr><td align="center"><table width="100%" style="max-width:560px;">
   <tr><td style="padding-bottom:20px;text-align:center;">
     <div style="display:inline-block;background:#0D1B2A;border-radius:12px;padding:10px 22px;margin-bottom:14px;text-align:left;">
-      <span style="font-family:'Courier New',Courier,monospace;font-size:9px;letter-spacing:0.28em;color:rgba(255,255,255,0.42);text-transform:uppercase;display:block;line-height:1;margin-bottom:3px;">CLEARY</span>
+      <span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:0.24em;color:#E2E8F0;text-transform:uppercase;display:block;line-height:1;margin-bottom:4px;">CLEARY</span>
       <span style="font-family:Impact,'Arial Narrow',sans-serif;font-size:22px;color:#FFFFFF;letter-spacing:-0.01em;line-height:0.9;display:block;">eTrading</span>
     </div>
     <h1 style="margin:0 0 6px;font-size:22px;font-weight:800;color:#0F172A;">Price Drop Alert</h1>
