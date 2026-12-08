@@ -3,7 +3,7 @@
 // Terms change. Dates are fixed strings, never computed.
 export const TERMS_VERSION = '1.1';
 export const TERMS_UPDATED = 'November 17, 2026';
-export const PRIVACY_UPDATED = 'November 17, 2026';
+export const PRIVACY_UPDATED = 'December 8, 2026';
 export const CONTACT_EMAIL = 'brads.bargains.app@gmail.com';
 export const LEGAL_OWNER = 'Bradley Cleary';
 const BRAND = 'Cleary eTrading';
