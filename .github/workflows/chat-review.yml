@@ -1,0 +1,25 @@
+# Weekly guardrail review data for Cleary eTrading: prints the last 7 days of COUNTS (searches and coach
+# requests let through, refusals by guardrail rule, refused saved fields) to this repo's run log. No text,
+# names or search terms. The Guardrail Agent reads it each week. Read-only: changes nothing in the app.
+name: Chat review data
+on:
+  schedule:
+    - cron: "20 22 * * 0"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write   # GitHub-signed token the app checks (no shared password)
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the last 7 days
+        run: |
+          TOKEN=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=cleary-etrading-jobs" | jq -r .value)
+          echo "::add-mask::$TOKEN"
+          echo "CHAT_REVIEW_START"
+          curl -sS -m 60 -H "Authorization: Bearer $TOKEN" "https://brads-bargains.vercel.app/api/ops/chat-review?days=7" || echo "review call failed"
+          echo
+          echo "CHAT_REVIEW_END"

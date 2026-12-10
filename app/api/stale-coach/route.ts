@@ -5,6 +5,7 @@ import { getSessionFromRequest } from '@/lib/session';
 import { searchDeals } from '@/lib/ebay';
 import { checkRequestLimit } from '@/lib/rate-limit';
 import { screen } from '@/lib/guardrails';
+import { recordReview } from '@/lib/review-log';
 
 export const runtime = 'nodejs';
 export const maxDuration = 90;
@@ -48,9 +49,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'title and ebayPrice required' }, { status: 400 });
   }
   // Guardrails (suite baseline): what the person typed is screened before it reaches the AI.
-  if ([title, condition, category].some((t) => typeof t === 'string' && screen(t))) {
-    return NextResponse.json({ error: "I can't discuss this topic." }, { status: 400 });
-  }
+  const hit = [title, condition, category].map((t) => (typeof t === 'string' ? screen(t) : null)).find(Boolean);
+  await recordReview('stale-coach', hit?.flag);
+  if (hit) return NextResponse.json({ error: "I can't discuss this topic." }, { status: 400 });
 
   const daysStale = listedDaysAgo ?? 14;
 
