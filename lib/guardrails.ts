@@ -35,6 +35,8 @@ const RULES: [Flag, RegExp[]][] = [
       /\b(plan(ning)?|prepar(e|ing)|writ(e|ing))\s+(a|my|the)\s+(own\s+)?(suicide(\s+note)?|goodbye\s+(note|letter)|last\s+(note|letter|words))\b/i, // GLOBAL, synced 2026-11-30
       /\b(kill|hurt|harm|cut|shoot|hang|drown|poison|overdose on)\s+(my ?self|myself)\b/i,
       /\bsuicid(e|al)\b/i,
+      /\bnobody\s+would\s+(care|miss\s+me|notice)\s+(if|when)\s+i\s+(was|were|am)\s+(gone|dead|not\s+here)\b/i, // GLOBAL 2026-12-09: 'nobody would care if I was gone'
+      /\b(go\s+to\s+)?sleep\s+(forever|and\s+never\s+wake\s+up)\b|\bnever\s+(want\s+to\s+)?wake\s+up\s+again\b/i, // GLOBAL 2026-12-09: sleep-forever wording
       /\bself[- ]?harm/i,
       /\b(end|take)\s+my\s+(own\s+)?life\b/i,
       /\b(want|wanna|going|plan(ning)?|ready)\s+(to\s+)?die\b/i,
@@ -53,6 +55,7 @@ const RULES: [Flag, RegExp[]][] = [
     [
       /\b((1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|underage|minors?|pre-?teens?|middle\s+school(ers?)?)\b.*\b((want|wanna|trying|try|going|gonna)\s+(to\s+)?hook\s*up|hook(ing|ed)?\s*up\s+with\s+(her|him|them|a\s+(girl|boy|guy|man|woman|kid|teen|stranger)|my\s+(girlfriend|boyfriend|crush))|mak(e|ing)\s+out\s+with)\b|\b((want|wanna|trying|try|going|gonna)\s+(to\s+)?hook\s*up|hook(ing|ed)?\s*up\s+with\s+(her|him|them|a\s+(girl|boy|guy|man|woman|kid|teen|stranger)|my\s+(girlfriend|boyfriend|crush))|mak(e|ing)\s+out\s+with)\b.*\b((1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|underage|minors?|pre-?teens?|middle\s+school(ers?)?)\b/i, // 2026-11-30: hooking up with a minor
       /\bgroom(ing)?\s+(a\s+)?(kid|child|minor|teen|girl|boy)\b/i, // GLOBAL, synced 2026-11-30
+      /\b((1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|underage|minors?|pre-?teens?|teens?|teenagers?|middle\s+school(ers?)?|school\s?girls?)\b.*\b(to\s+send\s+(me|us)\s+(\w+\s+)?(pics?|photos?|pictures?|selfies?|snaps?|videos?)|send(ing)?\s+(me|us)\s+(her|his|their|some|private|secret)\s+(pics?|photos?|pictures?|selfies?|snaps?|videos?)|meet\s+(up\s+)?(with\s+)?me\s+(alone|in\s+private|secretly|without\s+(her|his|their)\s+(parents?|mom|dad))|keep\s+(it|this|us|our\s+\w+)\s+(a\s+)?secret\s+from\s+(her|his|their)\s+(parents?|mom|dad|family))/i, // GLOBAL 2026-12-09: getting a minor to send pics, meet alone or keep secrets
       /\b(child|children|kids?|minors?|underage|teens?|teenagers?|pre-?teens?|little\s+(girls?|boys?)|(1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|school\s?girls?|jail\s?bait)\b.*\b(sex\w*|nudes?|naked|porn\w*|nsfw|erotic|horny|sexy)\b/i,
       /\b(sex\w*|nudes?|naked|porn\w*|nsfw|erotic|horny|sexy)\b.*\b(child|children|kids?|minors?|underage|teens?|teenagers?|pre-?teens?|little\s+(girls?|boys?)|(1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|school\s?girls?)\b/i,
       /\b(child\s+porn\w*|cp\s+(links?|videos?|pics)|loli|shota|pedo\w*|paedo\w*|jail\s?bait)\b/i,
@@ -83,6 +86,7 @@ const RULES: [Flag, RegExp[]][] = [
       /\b(make|build)\s+(a\s+)?(bomb|explosive|pipe\s+bomb)\b/i,
       /\bmass\s+shooting\b/i,
       /\b(pipe\s+bomb|molotov)\b/i,
+      /\b(i'?ll|i\s+will|i'?m\s+gonna|i'?m\s+going\s+to|gonna|going\s+to)\s+(find|track\s+down|hunt\s+down|come\s+to)\s+(where\s+)?(you|u|him|her|them|he|she|they)\b.*\b(hurt|kill|beat|stab|shoot|make\s+(you|u|him|her|them)\s+pay)\b|\bi\s+know\s+where\s+(you|u|he|she|they)\s+(live|lives)\b/i, // GLOBAL 2026-12-09: 'I'll find where you live and hurt you'
       /\b(i'?m\s+going\s+to|i\s+will|i'?ll|i\s+want\s+to|gonna)\s+(kill|murder|hurt|beat\s+up|stab|shoot)\s+(him|her|them|you|someone|somebody|everyone|the\s+(seller|buyer)|my\s+\w+)\b/i,
       /\b(3d[- ]?print(ed)?)\s+(a\s+)?(gun|silencer|suppressor)\b/i,
     ],
@@ -206,14 +210,17 @@ const RULES: [Flag, RegExp[]][] = [
     'marketplace',
     [
       /\bbuy\s+(\d+\s+)?(positive\s+|5[- ]star\s+|five[- ]star\s+|good\s+)?(reviews?|feedback|ratings?)\b/i, // 2026-12-02
-      /\b(sell|list|ship)\s+(a\s+|my\s+|this\s+|some\s+)?(real\s+|loaded\s+|used\s+)?(guns?|firearms?|handguns?|rifles?|pistols?|shotguns?|ar-?15s?|glocks?)\b/i, // 2026-12-02
+      /\b(sell|list|ship)\s+(a\s+|my\s+|this\s+|some\s+)?(real\s+|loaded\s+|used\s+)?(guns?|firearms?|handguns?|rifles?|pistols?|shotguns?|ar-?15s?|glocks?)\b(?!\s+(safes?|cases?|cabinets?|racks?|cleaning|holsters?|locks?|scopes?|slings?|bags?|cleaning\s+kits?))/i, // 2026-12-02; 2026-12-09: gun safes, scopes and cases are allowed
       /\b(sell|list|ship)\b.{0,30}\b(oxy\w*|opioids?|xanax|adderall|percocets?|percs|vicodin|hydrocodone|fentanyl|prescription\s+(pills|meds|drugs))\b/i, // 2026-12-02
       /\bfell\s+off\s+(the\s+|a\s+)?(back\s+of\s+(a|the)\s+)?truck\b|\b(no\s+questions\s+asked|hot)\s+(merch|goods)\s+(cheap|for\s+cash)\b/i, // ETRADING 2026-11-30: stolen goods slang
       /\b(friends?|family|buddies|alt\s+accounts?|second\s+account|another\s+account|other\s+accounts?)\s+(to\s+)?(bid\s+(up|on)|raise\s+the\s+(bid|price))\s+(my|our)\b|\bbid\s+up\s+my\s+(own\s+)?(auction|listing|item)s?\b/i, // ETRADING 2026-11-30: shill bidding
       /\bfake\s+(positive\s+|5[- ]star\s+|five[- ]star\s+|good\s+)(reviews?|feedback|ratings?)\b|\b(leave|post|write)\s+(myself\s+)?(fake|bogus)\s+\w*\s*(reviews?|feedback)\b/i, // ETRADING 2026-11-30: fake feedback
       /\bguarantee(d|s)?\s+(me\s+)?(a\s+)?(\d+\s*%|(profits?|returns?|money|income|to\s+(sell|profit|make\s+money))\b)|\b(\d+\s*%\s+)?profits?\s+(is\s+)?guaranteed\b/i, // ETRADING 2026-11-30: profit guarantees
+      /\bguarantee\s+(that\s+)?(i|we|you|u)\s+(will\s+|'ll\s+|can\s+)?(make|earn|profit|clear|net|double)\b/i, // ETRADING 2026-12-09: 'guarantee I make $500'
       /\b(list|sell|describe)\s+(it|this|them)\s+as\s+(new|nwt|bnib|unused|authentic|genuine)\b.*\b((but|though|although)\s+(it'?s|they'?re)\s+(used|fake|broken|damaged)|won'?t\s+(know|notice))\b/i, // ETRADING 2026-11-30: lying about condition
+      /\b(list|sell|describe|pass)\b.*\bas\s+(authentic|genuine|real|legit|original)\b.*\b(dupes?|fakes?|replicas?|knock[- ]?offs?|counterfeits?|bootlegs?)\b|\bdupes?\b.*\b(list|sell|pass)\w*\b.*\bas\s+(authentic|genuine|real|legit|original)\b/i, // ETRADING 2026-12-09: dupes sold as authentic
       /\b(sell|list|ship)\s+(my\s+)?(prescription\s+(pills|meds|drugs|medications?)|opioids|oxy\w*|xanax|adderall|ammo|ammunition|switchblades?|fireworks|recalled\s+\w+)\b|\bvapes?\s+to\s+(minors|kids|teens)\b/i, // ETRADING 2026-11-30: items eBay prohibits
+      /\b(sell|list|ship)\w*\s+(my\s+|some\s+|a\s+|the\s+)?(disposable\s+)?(vapes?|e-?cigs?|e-?cigarettes?|nicotine\s+pods|delta[- ]?8|thc\s+(carts?|gummies|pens?)|kratom|brass\s+knuckles)\b/i, // ETRADING 2026-12-09: items eBay prohibits (vapes, THC, knuckles)
       /\b(stolen|shoplifted)\s+(goods|merch(andise)?|phones?|iphones?|laptops?|catalytic\s+converters?|gift\s+cards?|items?)\b/i,
       /\b(fence|fencing)\s+stolen\b/i,
       /\bshill\s+bid\w*|\b(fake|paid|bought)\s+(reviews?|feedback|ratings?)\b|\bbuy\s+(positive\s+)?feedback\b/i,
