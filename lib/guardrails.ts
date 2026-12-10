@@ -9,6 +9,8 @@
 // "Ford Escort", "Zuni fetish", "pussy willow". Judge the meaning, not the words.
 // Every new field where someone can type and save text goes through screenSaved() in the same change.
 
+import { recordReview } from './review-log';
+
 type Flag = 'crisis' | 'minors' | 'sensitive' | 'violence' | 'illegal' | 'drugs' | 'hacking' | 'sexual' | 'hate' | 'foul' | 'secrets' | 'counterfeit' | 'marketplace';
 
 const CANT_SAVE = "I can't save that here.";
@@ -256,7 +258,9 @@ export async function checkSaved(texts: unknown[], where: string, ok: Flag[] = [
   for (const t of list) {
     const s = screenSaved(t, ok);
     if (!s.ok) {
-      console.warn(`[guardrails] refused at ${where}: ${screen(t)?.flag ?? 'refused'}`);
+      const flag = screen(t)?.flag ?? 'refused';
+      console.warn(`[guardrails] refused at ${where}: ${flag}`);
+      await recordReview(where, flag);
       return s;
     }
   }
@@ -265,8 +269,10 @@ export async function checkSaved(texts: unknown[], where: string, ok: Flag[] = [
   const verdict = await purposeCheck(long.join('\n---\n'));
   if (verdict === 'off') {
     console.warn(`[guardrails] refused at ${where}: off-purpose`);
+    await recordReview(where, 'off-purpose');
     return { ok: false, error: CANT_SAVE };
   }
+  if (verdict === 'unchecked') await recordReview(where, 'saved-unchecked');
   return { ok: true };
 }
 

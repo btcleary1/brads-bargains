@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { screen } from '@/lib/guardrails';
+import { recordReview } from '@/lib/review-log';
 import { getSessionFromRequest } from '@/lib/session';
 import { searchDeals, EbayItem } from '@/lib/ebay';
 import { MOCK_DEALS } from '@/lib/mock-deals';
@@ -39,7 +40,9 @@ export async function GET(req: NextRequest) {
 
   if (!query.trim()) return NextResponse.json({ error: 'Search query required.' }, { status: 400 });
   // Guardrails (suite baseline): a typed search is screened before it reaches eBay, the AI pick or a saved alert.
-  if (screen(query)) return NextResponse.json({ error: "I can't discuss this topic." }, { status: 400 });
+  const hit = screen(query);
+  await recordReview('deals', hit?.flag);
+  if (hit) return NextResponse.json({ error: "I can't discuss this topic." }, { status: 400 });
 
   try {
     const prefs = await getUserPrefs(session.userId);
