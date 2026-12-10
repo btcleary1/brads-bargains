@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest, clearSessionCookie } from '@/lib/session';
 import { deleteUser } from '@/lib/users';
-import { r2Del } from '@/lib/r2';
+import { r2Del, r2Get, r2Put } from '@/lib/r2';
 import { deleteCredentialsForUser } from '@/lib/webauthn-store';
 import { logAudit, getClientIp } from '@/lib/audit';
 
@@ -11,6 +11,9 @@ const USER_BLOBS = (userId: string) => [
   `deal-wiz/${userId}/deals.json`,
   `deal-wiz/${userId}/searches.json`,
   `deal-wiz/${userId}/prefs.json`,
+  `deal-wiz/${userId}/ebay-tokens.json`,
+  `deal-wiz/${userId}/deal-feedback.json`,
+  `deal-wiz/digest-user-${userId}.json`,
 ];
 
 export async function DELETE(req: NextRequest) {
@@ -21,6 +24,12 @@ export async function DELETE(req: NextRequest) {
 
   // Delete all deal data blobs for this user (explicit paths — no list() needed)
   await r2Del(USER_BLOBS(userId));
+
+  // Bug reports and ideas sit in one shared file with the sender's email: take this person's out.
+  const feedback = await r2Get<{ userId: string }[]>('deal-wiz/feedback.json');
+  if (feedback?.some(f => f.userId === userId)) {
+    await r2Put('deal-wiz/feedback.json', JSON.stringify(feedback.filter(f => f.userId !== userId)));
+  }
 
   // Delete WebAuthn credentials
   await deleteCredentialsForUser(userId);
