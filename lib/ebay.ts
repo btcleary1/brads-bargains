@@ -26,6 +26,7 @@ export async function getEbayToken(): Promise<string> {
     },
     body: 'grant_type=client_credentials&scope=https%3A%2F%2Fapi.ebay.com%2Foauth%2Fapi_scope',
     cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!res.ok) {
@@ -149,6 +150,7 @@ export async function searchDeals(query: string, maxResults = 20, categoryId?: s
       'X-EBAY-C-ENDUSERCTX': 'contextualLocation=country%3DUS',
     },
     cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!res.ok) {
