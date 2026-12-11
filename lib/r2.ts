@@ -4,7 +4,6 @@ import {
   GetObjectCommand,
   DeleteObjectCommand,
   DeleteObjectsCommand,
-  ListObjectsV2Command,
 } from '@aws-sdk/client-s3';
 
 const r2 = new S3Client({
@@ -64,9 +63,4 @@ export async function r2Del(keys: string | string[]): Promise<void> {
       Delete: { Objects: arr.map(Key => ({ Key })) },
     })).catch(() => {});
   }
-}
-
-export async function r2List(prefix: string): Promise<string[]> {
-  const res = await r2.send(new ListObjectsV2Command({ Bucket: BUCKET(), Prefix: prefix }));
-  return (res.Contents ?? []).map(obj => obj.Key!).filter(Boolean);
 }

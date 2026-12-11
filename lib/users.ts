@@ -124,12 +124,6 @@ export async function deleteUser(userId: string): Promise<void> {
   await writeIndex(index.filter(e => e.userId !== userId));
 }
 
-export async function updateUserRole(userId: string, role: 'admin' | 'user'): Promise<void> {
-  const user = await getUserById(userId);
-  if (!user) return;
-  await r2Put(`${PREFIX}${userId}.json`, JSON.stringify({ ...user, role }));
-}
-
 export async function updatePassword(userId: string, newPassword: string): Promise<void> {
   const user = await getUserById(userId);
   if (!user) throw new Error('User not found.');
