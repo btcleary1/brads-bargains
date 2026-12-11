@@ -16,6 +16,7 @@ async function refreshAccessToken(userId: string, prefs: any): Promise<string | 
         refresh_token: prefs.ebayRefreshToken,
         scope: 'https://api.ebay.com/oauth/api_scope',
       }).toString(),
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
     const data = await res.json();

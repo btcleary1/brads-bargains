@@ -71,6 +71,7 @@ async function fetchItemDescription(itemId: string): Promise<string | null> {
         'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US',
       },
       cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
     const data = await res.json();
